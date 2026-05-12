@@ -1,0 +1,115 @@
+.container {
+  width: 300px;
+  height: 300px;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.todo {
+  width: 100%;
+  flex: 1 0 auto;
+  resize: none;
+
+  color: var(--side-color);
+  background-color: var(--light-tone );
+  font-size: 1.5rem;
+
+  border: 5px solid var(--side-color);
+  border-top: none;
+  outline: none;
+
+  padding: 10px 5px;
+}
+
+.status {
+  width: 100%;
+  height: 40px;
+
+  padding: 5px;
+  background-color: var(--side-color);
+  position: relative;
+}
+
+.todoDontDone, .todoDone {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--side-color);
+
+  position: absolute;
+  right: 5px; 
+  top: 5px;
+
+  background-color: var(--light-tone);
+  transition: all 0.2s ease;
+}
+
+.todoDone::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 14px;
+  border-right: 2px solid var(--side-color);
+  border-bottom: 2px solid var(--side-color);
+  
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.todoDone:hover, .todoDontDone:hover {
+  box-shadow: 0 0 4px var(--light-tone);
+  cursor: pointer;
+}
+
+.editButton {
+  width: 100px;
+  height: 30px;
+
+  font-size: 1.25rem;
+  color: var(--side-color);
+
+  border: none;
+  background-color: var(--light-tone);
+  transition: all 0.2s ease;
+}
+
+.editButton:hover {
+  outline: none;
+  box-shadow: 0 0 4px var(--light-tone);
+  cursor: pointer;
+}
+
+.editButton:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+.deleteButton {
+  width: 30px;
+  height: 30px;
+
+  font-size: 1.25rem;
+  color: #e663ba;
+
+  border: none;
+  background-color: #63143c;
+  transition: all 0.2s ease;
+
+  position: absolute;
+  top: 5px;
+  right: 40px;
+}
+
+.deleteButton:hover {
+  outline: none;
+  box-shadow: 0 0 4px #63143c;
+  cursor: pointer;
+}
+
+.deleteButton:active {
+  transform: translateY(2px) scale(0.98);
+}
